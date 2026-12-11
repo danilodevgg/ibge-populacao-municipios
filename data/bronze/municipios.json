@@ -1,0 +1,202 @@
+[
+    {
+        "id": 3505708,
+        "nome": "Barueri",
+        "microrregiao": {
+            "id": 35057,
+            "nome": "Osasco",
+            "mesorregiao": {
+                "id": 3515,
+                "nome": "Metropolitana de São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        },
+        "regiao-imediata": {
+            "id": 350001,
+            "nome": "São Paulo",
+            "regiao-intermediaria": {
+                "id": 3501,
+                "nome": "São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "id": 3513009,
+        "nome": "Cotia",
+        "microrregiao": {
+            "id": 35060,
+            "nome": "Itapecerica da Serra",
+            "mesorregiao": {
+                "id": 3515,
+                "nome": "Metropolitana de São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        },
+        "regiao-imediata": {
+            "id": 350001,
+            "nome": "São Paulo",
+            "regiao-intermediaria": {
+                "id": 3501,
+                "nome": "São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "id": 3522505,
+        "nome": "Itapevi",
+        "microrregiao": {
+            "id": 35057,
+            "nome": "Osasco",
+            "mesorregiao": {
+                "id": 3515,
+                "nome": "Metropolitana de São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        },
+        "regiao-imediata": {
+            "id": 350001,
+            "nome": "São Paulo",
+            "regiao-intermediaria": {
+                "id": 3501,
+                "nome": "São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "id": 3525003,
+        "nome": "Jandira",
+        "microrregiao": {
+            "id": 35057,
+            "nome": "Osasco",
+            "mesorregiao": {
+                "id": 3515,
+                "nome": "Metropolitana de São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        },
+        "regiao-imediata": {
+            "id": 350001,
+            "nome": "São Paulo",
+            "regiao-intermediaria": {
+                "id": 3501,
+                "nome": "São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "id": 3534401,
+        "nome": "Osasco",
+        "microrregiao": {
+            "id": 35057,
+            "nome": "Osasco",
+            "mesorregiao": {
+                "id": 3515,
+                "nome": "Metropolitana de São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        },
+        "regiao-imediata": {
+            "id": 350001,
+            "nome": "São Paulo",
+            "regiao-intermediaria": {
+                "id": 3501,
+                "nome": "São Paulo",
+                "UF": {
+                    "id": 35,
+                    "sigla": "SP",
+                    "nome": "São Paulo",
+                    "regiao": {
+                        "id": 3,
+                        "sigla": "SE",
+                        "nome": "Sudeste"
+                    }
+                }
+            }
+        }
+    }
+]
