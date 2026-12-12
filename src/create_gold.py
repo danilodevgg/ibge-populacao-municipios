@@ -55,18 +55,18 @@ print("\nQuantidade de municípios por classificação:")
 #    resumo["classificacao"].value_counts()
 #)
 
-
+#aqui faz o mesmo q o comentario de cima, mas eu acho q de uma forma mais bonita, ele pega o percentual e faz a comparação no bins e labels, por exemplo se for 14.5 ele vai ficar no Alta pois está entre o 14 e o 100
 resumo["classificacao_cut"] = pd.cut(
     resumo["percentual_0_a_9"],
     bins=[0, 12, 13, 14, 100],
     labels=["Muito baixa", "Baixa", "Média", "Alta"]
 )
-
+#Faz o print para fazer a demonstração
 print(
     resumo[["percentual_0_a_9", "classificacao_cut"]]
 )
 
-
+#recebe os dados do resumo como era chamado na etapa silver para entrar no gold 
 gold = resumo[[
     "Total",
     "0 a 9 anos",
@@ -75,34 +75,27 @@ gold = resumo[[
     "participacao_populacao_regional",
     "classificacao_cut"
 ]]
-
+#Renomeia as colunas, as da esquerda eram antes e os da direita é a renomeação
 gold = gold.rename(columns={
     "Total": "populacao_total",
     "0 a 9 anos": "populacao_0_a_9",
     "percentual_0_a_9": "percentual_0_a_9",
     "populacao_10+": "populacao_10_mais",
-    "participacao_populacao_regional": "participacao_populacao_regional"
+    "participacao_populacao_regional": "participacao_populacao_regional",
+    "classificacao_cut": "classificacao"
 })
 
-
+#Salva os dados no arquivo criado gold, o mode serve para explicitar que será "w" no que significa que ele salvara ou substituira
 gold.to_csv(
     "data/gold/indicadores_municipais.csv",
     mode="w",
     encoding="utf-8-sig"
 )
-
+#Para validar se funcionou, ele apenas ira rodar se não houver erro de sintaxe nos codigos anteriores, isso não necessariamente significa que estão corretos
 print("\nGold criada com sucesso!")
-
+#tem que dar 100%, é uma validação que soma a participação de todas as cidades, no DF
 print(
     resumo["participacao_populacao_regional"].sum()
-)
-
-print(
-    resumo.loc["Itapevi (SP)", "percentual_0_a_9"] - resumo.loc["Osasco (SP)", "percentual_0_a_9"]
-)
-
-print(
-    resumo["percentual_0_a_9"].max() - resumo["percentual_0_a_9"].min()
 )
 
 diferenca = (
@@ -123,8 +116,13 @@ print(gold.duplicated().sum())
 
 print((gold["populacao_total"] <= 0).sum())
 
-print((gold["populacao_0_a_9"] > gold["populacao_total"].sum()))
+print(
+    (gold["populacao_0_a_9"] > gold["populacao_total"]).sum()
+)
 
 print(
- (gold["populacao_0_a_9"] + gold["populacao_10_mais"])
- == gold["populacao_total"])
+    (
+        gold["populacao_0_a_9"] + gold["populacao_10_mais"]
+        == gold["populacao_total"]
+    ).all()
+)
