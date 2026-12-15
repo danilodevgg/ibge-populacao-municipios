@@ -18,6 +18,22 @@ resumo["0 a 9 anos"] = (
 resumo["percentual_0_a_9"] = (
     resumo["0 a 9 anos"] / resumo["Total"] * 100
 )
+resumo["percentual_5_a_9"]=(
+    (resumo["5 a 9 anos"] / resumo["Total"]) *100
+)
+resumo["percentual_0_a_4"]=(
+    (resumo["0 a 4 anos"] / resumo["Total"]) *100
+)
+resumo["proporcao_0_a_4"] = (
+    (resumo["0 a 4 anos"] / resumo["0 a 9 anos"]) *100
+)
+resumo["proporcao_5_a_9"] = (
+    (resumo["5 a 9 anos"] / resumo["0 a 9 anos"]) *100
+)
+resumo["diferença_proporcional"] = abs(
+    resumo["proporcao_5_a_9"] - resumo["proporcao_0_a_4"]
+)
+
 #A populaçao total da cidade menos a população do periodo
 resumo["populacao_10+"] = (
     resumo["Total"] - resumo["0 a 9 anos"]
@@ -69,11 +85,18 @@ print(
 #recebe os dados do resumo como era chamado na etapa silver para entrar no gold 
 gold = resumo[[
     "Total",
+    "0 a 4 anos",
+    "5 a 9 anos",
     "0 a 9 anos",
     "percentual_0_a_9",
     "populacao_10+",
     "participacao_populacao_regional",
-    "classificacao_cut"
+    "classificacao_cut",
+    "percentual_5_a_9",
+    "percentual_0_a_4",
+    "proporcao_0_a_4",
+    "proporcao_5_a_9",
+    "diferença_proporcional"
 ]]
 #Renomeia as colunas, as da esquerda eram antes e os da direita é a renomeação
 gold = gold.rename(columns={
@@ -82,7 +105,14 @@ gold = gold.rename(columns={
     "percentual_0_a_9": "percentual_0_a_9",
     "populacao_10+": "populacao_10_mais",
     "participacao_populacao_regional": "participacao_populacao_regional",
-    "classificacao_cut": "classificacao"
+    "classificacao_cut": "classificacao",
+    "0 a 4 anos": "populacao_0_a_4",
+    "5 a 9 anos": "populacao_5_a_9",
+    "percentual_5_a_9": "percentual_5_a_9",
+    "percentual_0_a_4": "percentual_0_a_4",
+    "proporcao_0_a_4": "proporcao_0_a_4",
+    "proporcao_5_a_9": "proporcao_5_a_9",
+    "diferença_proporcional": "diferença_proporcional"
 })
 
 #Salva os dados no arquivo criado gold, o mode serve para explicitar que será "w" no que significa que ele salvara ou substituira
@@ -125,4 +155,37 @@ print(
         gold["populacao_0_a_9"] + gold["populacao_10_mais"]
         == gold["populacao_total"]
     ).all()
+)
+
+print("\nColunas da Gold")
+print(gold.columns.tolist())
+
+print("\nPrimeiras linhas:")
+print(gold.head)
+
+print("\nColunas da Gold")
+print(
+    (gold["proporcao_0_a_4"] +
+     gold["proporcao_5_a_9"]).round(2)
+)
+
+print("\nValidação da diferença proporcional:")
+print(
+    (gold["diferença_proporcional"] >= 0).all()
+)
+
+print(
+    (
+    (    gold["populacao_0_a_9"] +
+        gold["populacao_10_mais"]
+        ) == gold["populacao_total"]).all()
+)
+print("A soma de toda participação populacional regional, dá 100?")
+print(
+    (gold["participacao_populacao_regional"].sum())
+    == 100
+)
+print("A população total é sempre maior que a de 0 a 9?")
+print(
+    (gold["populacao_0_a_9"] < gold["populacao_total"]).all()
 )
