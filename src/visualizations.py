@@ -68,14 +68,14 @@ largura = 0.35
 plt.figure(figsize=(10, 6))
 plt.bar(
     x - largura/2,
-    gold["0_a_4"],
+    gold["populacao_0_a_4"],
     largura,
     label="0 a 4 anos"
 )
 
 plt.bar(
     x + largura/2,
-    gold["5_a_9"],
+    gold["populacao_5_a_9"],
     largura,
     label="5 a 9 anos"
 )
